@@ -1,9 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { CrewTaskRecord } from './CrewTaskRecord.js';
-import type { SupplyLogisticsOrder } from './SupplyLogisticsOrder.js';
-import type { WorkerSafetyLedger } from './WorkerSafetyLedger.js';
+import type { Isco9216ConceptNode } from './Isco9216ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,34 +15,52 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace AquacultureSite {
+export namespace Isco9216CrosswalkEdge {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isActive'
-    | 'lastInspection'
-    | 'productionCapacityTons'
-    | 'siteId'
-    | 'siteName'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
-    | 'validationDigest'
-    | 'waterBodyType';
+    | 'validationDigest';
 
   export interface Links {
-    readonly crewTasks: CrewTaskRecord.ObjectSet;
-    readonly safetyLedgerEntries: WorkerSafetyLedger.ObjectSet;
-    readonly supplyOrders: SupplyLogisticsOrder.ObjectSet;
+    readonly sourceConcept: $SingleLinkAccessor<Isco9216ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CrosswalkEdgeId'
+     */
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -66,33 +82,33 @@ export namespace AquacultureSite {
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
+     *   display name: 'MappingRelation'
      */
-    readonly isActive: $PropType['boolean'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastInspection'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly lastInspection: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ProductionCapacityTons'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly productionCapacityTons: $PropType['double'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SiteId'
+     *   display name: 'TargetConceptCode'
      */
-    readonly siteId: $PropType['string'];
+    readonly targetConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SiteName'
+     *   display name: 'TargetSchemeCode'
      */
-    readonly siteName: $PropType['string'] | undefined;
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -105,44 +121,38 @@ export namespace AquacultureSite {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'WaterBodyType'
-     */
-    readonly waterBodyType: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<AquacultureSite, AquacultureSite.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco9216CrosswalkEdge, Isco9216CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof AquacultureSite.Props = keyof AquacultureSite.Props,
-  > = $Osdk.Instance<AquacultureSite, OPTIONS, K>;
+    K extends keyof Isco9216CrosswalkEdge.Props = keyof Isco9216CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isco9216CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof AquacultureSite.Props = keyof AquacultureSite.Props,
+    K extends keyof Isco9216CrosswalkEdge.Props = keyof Isco9216CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface AquacultureSite extends $ObjectTypeDefinition {
+export interface Isco9216CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'AquacultureSite';
-  primaryKeyApiName: 'siteId';
+  apiName: 'Isco9216CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: AquacultureSite.ObjectSet;
-    props: AquacultureSite.Props;
-    linksType: AquacultureSite.Links;
-    strictProps: AquacultureSite.StrictProps;
-    requiredProps: 'siteId';
-    apiName: 'AquacultureSite';
-    description: 'A physical fishery or aquaculture site managed by the scheduling practice, including water-body classification and production capacity.';
-    displayName: 'Aquaculture Site';
+    objectSet: Isco9216CrosswalkEdge.ObjectSet;
+    props: Isco9216CrosswalkEdge.Props;
+    linksType: Isco9216CrosswalkEdge.Links;
+    strictProps: Isco9216CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isco9216CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISCO-9216 concepts to external registries.';
+    displayName: 'ISCO-9216 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -150,26 +160,42 @@ export interface AquacultureSite extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      crewTasks: $ObjectMetadata.Link<CrewTaskRecord, true>;
-      safetyLedgerEntries: $ObjectMetadata.Link<WorkerSafetyLedger, true>;
-      supplyOrders: $ObjectMetadata.Link<SupplyLogisticsOrder, true>;
+      sourceConcept: $ObjectMetadata.Link<Isco9216ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'siteId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CrosswalkEdgeId'
+       */
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -191,33 +217,33 @@ export interface AquacultureSite extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
+       *   display name: 'MappingRelation'
        */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastInspection'
+       *   display name: 'OntologyVerificationState'
        */
-      lastInspection: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProductionCapacityTons'
+       *   display name: 'RepositoryAnchorId'
        */
-      productionCapacityTons: $PropertyDef<'double', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SiteId'
+       *   display name: 'TargetConceptCode'
        */
-      siteId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SiteName'
+       *   display name: 'TargetSchemeCode'
        */
-      siteName: $PropertyDef<'string', 'nullable', 'single'>;
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -230,28 +256,22 @@ export interface AquacultureSite extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'WaterBodyType'
-       */
-      waterBodyType: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.AquacultureSite';
+    rid: 'ri.Isco9216CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'siteId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const AquacultureSite = {
+export const Isco9216CrosswalkEdge = {
   type: 'object',
-  apiName: 'AquacultureSite',
+  apiName: 'Isco9216CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'siteId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.AquacultureSite',
+    rid: 'ri.Isco9216CrosswalkEdge',
   },
-} satisfies AquacultureSite & { internalDoNotUseMetadata: { rid: string } } as AquacultureSite;
+} satisfies Isco9216CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isco9216CrosswalkEdge;
