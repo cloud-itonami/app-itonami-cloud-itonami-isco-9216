@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { AquacultureSite } from './AquacultureSite.js';
-import type { GovernorApprovalRecord } from './GovernorApprovalRecord.js';
+import type { Isco9216SchemeEntry } from './Isco9216SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,35 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace SupplyLogisticsOrder {
+export namespace Isco9216Receipt {
   export type PropertyKeys =
-    | 'approvalId'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
-    | 'expectedDeliveryDate'
     | 'governanceStatus'
-    | 'isDelivered'
-    | 'itemDescription'
-    | 'orderId'
-    | 'quantity'
-    | 'siteId'
-    | 'unitCost'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly approval: $SingleLinkAccessor<GovernorApprovalRecord>;
-    readonly site: $SingleLinkAccessor<AquacultureSite>;
+    readonly schemeEntry: $SingleLinkAccessor<Isco9216SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ApprovalId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly approvalId: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -66,51 +64,45 @@ export namespace SupplyLogisticsOrder {
     /**
      *   property status: active
      *
-     *   display name: 'ExpectedDeliveryDate'
-     */
-    readonly expectedDeliveryDate: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsDelivered'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isDelivered: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ItemDescription'
+     *   display name: 'ReceiptId'
      */
-    readonly itemDescription: $PropType['string'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'OrderId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly orderId: $PropType['string'];
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Quantity'
+     *   display name: 'RootCid'
      */
-    readonly quantity: $PropType['integer'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SiteId'
+     *   display name: 'SchemeEntryId'
      */
-    readonly siteId: $PropType['string'] | undefined;
+    readonly schemeEntryId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'UnitCost'
+     *   display name: 'StorageBackend'
      */
-    readonly unitCost: $PropType['double'] | undefined;
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -123,38 +115,44 @@ export namespace SupplyLogisticsOrder {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<SupplyLogisticsOrder, SupplyLogisticsOrder.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco9216Receipt, Isco9216Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof SupplyLogisticsOrder.Props = keyof SupplyLogisticsOrder.Props,
-  > = $Osdk.Instance<SupplyLogisticsOrder, OPTIONS, K>;
+    K extends keyof Isco9216Receipt.Props = keyof Isco9216Receipt.Props,
+  > = $Osdk.Instance<Isco9216Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof SupplyLogisticsOrder.Props = keyof SupplyLogisticsOrder.Props,
+    K extends keyof Isco9216Receipt.Props = keyof Isco9216Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface SupplyLogisticsOrder extends $ObjectTypeDefinition {
+export interface Isco9216Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'SupplyLogisticsOrder';
-  primaryKeyApiName: 'orderId';
+  apiName: 'Isco9216Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: SupplyLogisticsOrder.ObjectSet;
-    props: SupplyLogisticsOrder.Props;
-    linksType: SupplyLogisticsOrder.Links;
-    strictProps: SupplyLogisticsOrder.StrictProps;
-    requiredProps: 'orderId';
-    apiName: 'SupplyLogisticsOrder';
-    description: 'A procurement or delivery order for feedstock, equipment, or consumables needed at an aquaculture site.';
-    displayName: 'Supply Logistics Order';
+    objectSet: Isco9216Receipt.ObjectSet;
+    props: Isco9216Receipt.Props;
+    linksType: Isco9216Receipt.Links;
+    strictProps: Isco9216Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isco9216Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISCO-9216.';
+    displayName: 'ISCO-9216 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -162,25 +160,24 @@ export interface SupplyLogisticsOrder extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      approval: $ObjectMetadata.Link<GovernorApprovalRecord, false>;
-      site: $ObjectMetadata.Link<AquacultureSite, false>;
+      schemeEntry: $ObjectMetadata.Link<Isco9216SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'orderId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ApprovalId'
+       *   display name: 'CanonicalTargetId'
        */
-      approvalId: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -202,51 +199,45 @@ export interface SupplyLogisticsOrder extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ExpectedDeliveryDate'
-       */
-      expectedDeliveryDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsDelivered'
+       *   display name: 'OntologyVerificationState'
        */
-      isDelivered: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ItemDescription'
+       *   display name: 'ReceiptId'
        */
-      itemDescription: $PropertyDef<'string', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OrderId'
+       *   display name: 'RepositoryAnchorId'
        */
-      orderId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Quantity'
+       *   display name: 'RootCid'
        */
-      quantity: $PropertyDef<'integer', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SiteId'
+       *   display name: 'SchemeEntryId'
        */
-      siteId: $PropertyDef<'string', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'UnitCost'
+       *   display name: 'StorageBackend'
        */
-      unitCost: $PropertyDef<'double', 'nullable', 'single'>;
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -259,22 +250,28 @@ export interface SupplyLogisticsOrder extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.SupplyLogisticsOrder';
+    rid: 'ri.Isco9216Receipt';
     status: 'ACTIVE';
-    titleProperty: 'orderId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const SupplyLogisticsOrder = {
+export const Isco9216Receipt = {
   type: 'object',
-  apiName: 'SupplyLogisticsOrder',
+  apiName: 'Isco9216Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'orderId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.SupplyLogisticsOrder',
+    rid: 'ri.Isco9216Receipt',
   },
-} satisfies SupplyLogisticsOrder & { internalDoNotUseMetadata: { rid: string } } as SupplyLogisticsOrder;
+} satisfies Isco9216Receipt & { internalDoNotUseMetadata: { rid: string } } as Isco9216Receipt;
